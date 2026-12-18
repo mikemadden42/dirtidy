@@ -12,7 +12,7 @@
 - [x] **Escape terminal control characters in output.** Filenames, extension
   headings, and error messages can contain control characters such as newlines
   and ANSI escape sequences. Escape them before displaying them.
-- [ ] **Handle extensions containing whitespace.** `URL.pathExtension` can
+- [x] **Handle extensions containing whitespace.** `URL.pathExtension` can
   classify names such as `a.txt ` and `x. txt` under "No Extension". Handle
   valid filename suffixes containing spaces, with regression tests.
 - [ ] **Handle Unicode case-equivalent extensions.** Lowercasing extensions

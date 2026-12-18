@@ -112,6 +112,27 @@ struct ListingTests {
         #expect(try listing(atPath: fixture.path) == "No Extension:\n- notes.\n\n")
     }
 
+    @Test(arguments: ["txt ", " txt", "two words", " ", "\t", " TXT "])
+    func extensionsRetainWhitespace(fileExtension: String) throws {
+        let filename = "file.\(fileExtension)"
+        let fixture = try Fixture(files: [filename])
+        let files = try getFileURLs(atPath: fixture.path)
+        let groups = groupFilesByExtension(files)
+        #expect(groups.mapValues { $0.map(\.lastPathComponent) } == [fileExtension.lowercased(): [filename]])
+    }
+
+    @Test func whitespaceInExtensionsAppearsInListings() throws {
+        let fixture = try Fixture(files: ["notes. txt "])
+        #expect(try listing(atPath: fixture.path) == " txt :\n- notes. txt \n\n")
+    }
+
+    @Test func extensionExtractionIgnoresLeadingDotsAndUsesTheLastDot() throws {
+        let fixture = try Fixture(files: ["..config", ".config.local", "archive.tar.gz", "notes.txt."])
+        let files = try getFileURLs(atPath: fixture.path, includeHiddenFiles: true)
+        let groups = groupFilesByExtension(files).mapValues { Set($0.map(\.lastPathComponent)) }
+        #expect(groups == ["": ["..config", "notes.txt."], "local": [".config.local"], "gz": ["archive.tar.gz"]])
+    }
+
     @Test func filenamesEscapeTerminalControlCharacters() throws {
         let fixture = try Fixture(files: ["report\n\t\r\u{1B}[2J\\é.txt"])
         #expect(try listing(atPath: fixture.path) == #"""
