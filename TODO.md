@@ -15,7 +15,7 @@
 - [x] **Handle extensions containing whitespace.** `URL.pathExtension` can
   classify names such as `a.txt ` and `x. txt` under "No Extension". Handle
   valid filename suffixes containing spaces, with regression tests.
-- [ ] **Handle Unicode case-equivalent extensions.** Lowercasing extensions
+- [x] **Handle Unicode case-equivalent extensions.** Lowercasing extensions
   leaves Greek `σ` and `ς` in different groups. Use Unicode case folding for
   case-insensitive grouping and test non-ASCII extensions.
 

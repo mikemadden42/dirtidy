@@ -48,14 +48,15 @@ public func getFileURLs(atPath directoryPath: String, includeHiddenFiles: Bool =
 
 public func groupFilesByExtension(_ fileURLs: [URL]) -> [String: [URL]] {
     var fileGroups: [String: [URL]] = [:]
+    let foldingLocale = Locale(identifier: "en_US_POSIX")
 
-    // Group case-insensitively so "photo.JPG" and "photo.jpg" land together
+    // Use locale-independent Unicode case folding for group names.
     for fileURL in fileURLs {
         // Ignore leading dots and preserve every character after the final dot,
         // including whitespace that URL.pathExtension can discard.
         let name = fileURL.lastPathComponent.unicodeScalars.drop(while: { $0 == "." })
         let fileExtension = if let separator = name.lastIndex(of: ".") {
-            String(name[name.index(after: separator)...]).lowercased()
+            String(name[name.index(after: separator)...]).folding(options: .caseInsensitive, locale: foldingLocale)
         } else {
             ""
         }
