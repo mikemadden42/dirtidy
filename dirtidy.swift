@@ -141,11 +141,23 @@ for argument in CommandLine.arguments.dropFirst() {
     directoryPath = argument
 }
 
+// Tell the user when there is nothing to list, and hint at -a when the only
+// files present are hidden ones
+func printNoFilesMessage(atPath directoryPath: String, includeHiddenFiles: Bool) {
+    let hiddenFiles = includeHiddenFiles ? [] : (try? getFileURLs(atPath: directoryPath, includeHiddenFiles: true)) ?? []
+    print(hiddenFiles.isEmpty ? "No files." : "No files (use -a to include hidden files).")
+}
+
 do {
-    let fileURLs = try getFileURLs(atPath: directoryPath ?? ".", includeHiddenFiles: includeHiddenFiles)
-    let fileGroups = groupFilesByExtension(fileURLs)
-    let sortedFileGroups = sortFilesInGroups(fileGroups)
-    printFilesByExtension(sortedFileGroups)
+    let path = directoryPath ?? "."
+    let fileURLs = try getFileURLs(atPath: path, includeHiddenFiles: includeHiddenFiles)
+    if fileURLs.isEmpty {
+        printNoFilesMessage(atPath: path, includeHiddenFiles: includeHiddenFiles)
+    } else {
+        let fileGroups = groupFilesByExtension(fileURLs)
+        let sortedFileGroups = sortFilesInGroups(fileGroups)
+        printFilesByExtension(sortedFileGroups)
+    }
 } catch {
     printError("\(error)")
     exit(1)

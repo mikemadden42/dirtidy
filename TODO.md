@@ -25,9 +25,9 @@
   Trim the generic Swift template down to `dirtidy`, `dirtidy_*` and `build/`.
 - [x] **Clean up intermediates.** Have `make clean` also remove the
   `dirtidy_*` intermediates left behind by a failed build.
-- [ ] **Say something for empty results.** An empty directory (or one with only
+- [x] **Say something for empty results.** An empty directory (or one with only
   subdirectories) prints nothing; consider printing "(no files)".
-- [ ] **Document edge cases in the README.** Hidden files like `.gitignore` and
+- [x] **Document edge cases in the README.** Hidden files like `.gitignore` and
   names ending in `.` (e.g. `foo.`) are listed under "No Extension".
 
 ## Testing and CI
