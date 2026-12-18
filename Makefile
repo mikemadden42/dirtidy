@@ -1,5 +1,6 @@
 SWIFT_FILES := $(wildcard *.swift)
 EXECUTABLES := $(SWIFT_FILES:.swift=)
+INTERMEDIATES := $(foreach exe,$(EXECUTABLES),$(exe)_x86_64 $(exe)_arm64 $(exe)_unstripped)
 
 SWIFTC := swiftc
 LIPO := lipo
@@ -33,4 +34,4 @@ else
 endif
 
 clean:
-	rm -f $(EXECUTABLES)
+	rm -f $(EXECUTABLES) $(INTERMEDIATES)
