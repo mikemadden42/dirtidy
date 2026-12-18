@@ -8,11 +8,11 @@ public enum FileError: Error, Equatable, CustomStringConvertible {
     public var description: String {
         switch self {
         case let .pathNotFound(path):
-            "Error: path does not exist: \(path)"
+            "Error: path does not exist: \(escapeTerminalText(path))"
         case let .notADirectory(path):
-            "Error: not a directory: \(path)"
+            "Error: not a directory: \(escapeTerminalText(path))"
         case let .readFailed(reason):
-            "Error reading directory: \(reason)"
+            "Error reading directory: \(escapeTerminalText(reason))"
         }
     }
 }
@@ -83,9 +83,9 @@ public func formatFilesByExtension(_ fileGroups: [String: [URL]]) -> String {
 
     var output = ""
     for (fileExtension, files) in sortedGroups {
-        output += "\(fileExtension.isEmpty ? "No Extension" : fileExtension):\n"
+        output += "\(fileExtension.isEmpty ? "No Extension" : escapeTerminalText(fileExtension)):\n"
         for fileURL in files {
-            output += "- \(fileURL.lastPathComponent)\n"
+            output += "- \(escapeTerminalText(fileURL.lastPathComponent))\n"
         }
         output += "\n"
     }

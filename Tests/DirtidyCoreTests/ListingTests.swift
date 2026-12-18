@@ -112,6 +112,33 @@ struct ListingTests {
         #expect(try listing(atPath: fixture.path) == "No Extension:\n- notes.\n\n")
     }
 
+    @Test func filenamesEscapeTerminalControlCharacters() throws {
+        let fixture = try Fixture(files: ["report\n\t\r\u{1B}[2J\\é.txt"])
+        #expect(try listing(atPath: fixture.path) == #"""
+        txt:
+        - report\n\t\r\u{1B}[2J\\é.txt
+
+
+        """#)
+    }
+
+    @Test func extensionHeadingsEscapeTerminalControlCharacters() {
+        let groups = ["\u{1B}[2j\u{9B}\u{7F}": [URL(fileURLWithPath: "/report.txt")]]
+        #expect(formatFilesByExtension(groups) == #"""
+        \u{1B}[2j\u{9B}\u{7F}:
+        - report.txt
+
+
+        """#)
+    }
+
+    @Test func fileErrorsEscapeTerminalControlCharacters() {
+        let path = "missing\n\u{1B}[2J"
+        #expect(FileError.pathNotFound(path).description == #"Error: path does not exist: missing\n\u{1B}[2J"#)
+        #expect(FileError.notADirectory(path).description == #"Error: not a directory: missing\n\u{1B}[2J"#)
+        #expect(FileError.readFailed(path).description == #"Error reading directory: missing\n\u{1B}[2J"#)
+    }
+
     @Test func directoriesAndLinksToThemAreSkipped() throws {
         let fixture = try Fixture(files: ["file.txt"], directories: ["subdir"])
         try fixture.symlink("link-to-dir", to: "subdir")
