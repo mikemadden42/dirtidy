@@ -38,7 +38,7 @@
   subdirectories) prints nothing; consider printing "(no files)".
 - [x] **Document edge cases in the README.** Hidden files like `.gitignore` and
   names ending in `.` (e.g. `foo.`) are listed under "No Extension".
-- [ ] **Make help and argument validation consistent.** `--help --bogus`
+- [x] **Make help and argument validation consistent.** `--help --bogus`
   exits successfully because help returns immediately. Validate all arguments
   before returning help, or document help's precedence.
 - [ ] **Document filesystem-hidden files.** On macOS, files marked hidden

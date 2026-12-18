@@ -23,6 +23,7 @@ public func parseArguments(_ arguments: [String]) throws(ArgumentError) -> Comma
     var directoryPath: String?
     var includeHiddenFiles = false
     var parsingOptions = true
+    var showHelp = false
 
     for argument in arguments {
         if parsingOptions {
@@ -34,7 +35,8 @@ public func parseArguments(_ arguments: [String]) throws(ArgumentError) -> Comma
                 includeHiddenFiles = true
                 continue
             case "-h", "--help":
-                return .help
+                showHelp = true
+                continue
             case _ where argument.hasPrefix("-"):
                 throw ArgumentError.unknownOption(argument)
             default:
@@ -46,6 +48,10 @@ public func parseArguments(_ arguments: [String]) throws(ArgumentError) -> Comma
             throw ArgumentError.unexpectedArgument(argument)
         }
         directoryPath = argument
+    }
+
+    if showHelp {
+        return .help
     }
 
     return .list(path: directoryPath ?? ".", includeHiddenFiles: includeHiddenFiles)
