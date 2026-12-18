@@ -69,6 +69,43 @@ struct ListingTests {
         """)
     }
 
+    @Test func unicodeCaseEquivalentExtensionsShareAGroup() throws {
+        let fixture = try Fixture(files: ["a.Σ", "b.σ", "c.ς"])
+        #expect(try listing(atPath: fixture.path) == """
+        σ:
+        - a.Σ
+        - b.σ
+        - c.ς
+
+
+        """)
+    }
+
+    @Test func unicodeCaseFoldingSupportsMultiCharacterEquivalents() throws {
+        let fixture = try Fixture(files: ["a.ẞ", "b.ß", "c.SS"])
+        #expect(try listing(atPath: fixture.path) == """
+        ss:
+        - a.ẞ
+        - b.ß
+        - c.SS
+
+
+        """)
+    }
+
+    @Test func extensionCaseFoldingPreservesAccentsAndUsesDefaultUnicodeRules() throws {
+        let fixture = try Fixture(files: ["a.E", "b.é", "c.É", "d.I", "e.i", "f.İ", "g.ı"])
+        let files = try getFileURLs(atPath: fixture.path)
+        let groups = groupFilesByExtension(files).mapValues { Set($0.map(\.lastPathComponent)) }
+        #expect(groups == [
+            "e": ["a.E"],
+            "é": ["b.é", "c.É"],
+            "i": ["d.I", "e.i"],
+            "i\u{307}": ["f.İ"],
+            "ı": ["g.ı"],
+        ])
+    }
+
     @Test func outputIsTheSameOnEveryRun() throws {
         let fixture = try Fixture(files: ["a.JPG", "b.jpg", "c.TXT", "d.txt", "e.Md", "f.mD", "g"])
         let first = try listing(atPath: fixture.path)
