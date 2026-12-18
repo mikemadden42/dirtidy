@@ -1,0 +1,53 @@
+import DirtidyCore
+import Testing
+
+@Suite struct ArgumentTests {
+    @Test func defaultsToCurrentDirectory() throws {
+        #expect(try parseArguments([]) == .list(path: ".", includeHiddenFiles: false))
+    }
+
+    @Test func acceptsAPath() throws {
+        #expect(try parseArguments(["some/dir"]) == .list(path: "some/dir", includeHiddenFiles: false))
+    }
+
+    @Test(arguments: ["-a", "--all"])
+    func includesHiddenFiles(flag: String) throws {
+        #expect(try parseArguments([flag]) == .list(path: ".", includeHiddenFiles: true))
+        #expect(try parseArguments(["dir", flag]) == .list(path: "dir", includeHiddenFiles: true))
+    }
+
+    @Test(arguments: ["-h", "--help"])
+    func showsHelp(flag: String) throws {
+        #expect(try parseArguments([flag]) == .help)
+        #expect(try parseArguments(["-a", flag, "dir"]) == .help)
+    }
+
+    @Test func doubleDashEndsOptions() throws {
+        #expect(try parseArguments(["--", "-weird"]) == .list(path: "-weird", includeHiddenFiles: false))
+        #expect(try parseArguments(["-a", "--", "-weird"]) == .list(path: "-weird", includeHiddenFiles: true))
+        #expect(try parseArguments(["--", "-a"]) == .list(path: "-a", includeHiddenFiles: false))
+        #expect(try parseArguments(["--", "--"]) == .list(path: "--", includeHiddenFiles: false))
+    }
+
+    @Test func rejectsUnknownOptions() {
+        #expect(throws: ArgumentError.unknownOption("--bogus")) {
+            try parseArguments(["--bogus"])
+        }
+        #expect(throws: ArgumentError.unknownOption("-weird")) {
+            try parseArguments(["-weird"])
+        }
+    }
+
+    @Test func rejectsASecondPath() {
+        #expect(throws: ArgumentError.unexpectedArgument("two")) {
+            try parseArguments(["one", "two"])
+        }
+        #expect(throws: ArgumentError.unexpectedArgument("two")) {
+            try parseArguments(["--", "one", "two"])
+        }
+    }
+
+    @Test func usageNamesTheProgram() {
+        #expect(usage(programName: "dirtidy").hasPrefix("Usage: dirtidy [-a|--all] [-h|--help] [--] [path]"))
+    }
+}
