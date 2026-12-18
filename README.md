@@ -2,7 +2,7 @@
 
 Show files by extension in Swift.
 
-`dirtidy` lists the files in a directory grouped by extension. Extensions are
+The `dt` command lists the files in a directory grouped by extension. Extensions are
 matched using Unicode case folding, so `photo.JPG` and `photo.jpg` share a `jpg`
 group, and `Σ`, `σ`, and `ς` share a `σ` group. Files without an extension
 come first, then extensions alphabetically.
@@ -13,7 +13,7 @@ to directories are skipped.
 ## Usage
 
 ```
-Usage: dirtidy [-a|--all] [-h|--help] [--] [path]
+Usage: dt [-a|--all] [-h|--help] [--] [path]
   -a, --all   Include dotfiles and files marked hidden on macOS
   -h, --help  Show this help message
   --          Treat the next argument as a path, even if it starts with '-'
@@ -23,7 +23,7 @@ Usage: dirtidy [-a|--all] [-h|--help] [--] [path]
 Example:
 
 ```
-$ dirtidy
+$ dt
 No Extension:
 - LICENSE
 
@@ -57,12 +57,12 @@ All arguments are validated even when `-h` or `--help` is supplied.
 Requires Swift 6.0 or newer. dirtidy runs on macOS 12 or newer and on Linux.
 
 ```
-swift build -c release   # build .build/release/dirtidy
+swift build -c release   # build .build/release/dt
 swift test               # run the tests
-swift run dirtidy -a     # build and run in one step
+swift run dt -a          # build and run in one step
 ```
 
-To install it, copy `.build/release/dirtidy` somewhere on your `PATH`.
+To install it, copy `.build/release/dt` somewhere on your `PATH`.
 
 On macOS you can build a universal binary for Apple silicon and Intel with
 `swift build -c release --arch arm64 --arch x86_64`. This needs Xcode; it

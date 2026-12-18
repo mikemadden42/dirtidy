@@ -5,7 +5,7 @@ let package = Package(
     name: "dirtidy",
     platforms: [.macOS(.v12)],
     products: [
-        .executable(name: "dirtidy", targets: ["dirtidy"]),
+        .executable(name: "dt", targets: ["dirtidy"]),
     ],
     targets: [
         // The logic lives in a library so the tests can call it directly

@@ -74,7 +74,7 @@ struct ArgumentTests {
     }
 
     @Test func usageNamesTheProgram() {
-        #expect(usage(programName: "dirtidy").hasPrefix("Usage: dirtidy [-a|--all] [-h|--help] [--] [path]"))
+        #expect(usage(programName: "dt").hasPrefix("Usage: dt [-a|--all] [-h|--help] [--] [path]"))
     }
 
     @Test func argumentErrorsEscapeTerminalControlCharacters() {
@@ -83,6 +83,6 @@ struct ArgumentTests {
     }
 
     @Test func usageEscapesTerminalControlCharactersInProgramName() {
-        #expect(usage(programName: "dirtidy\n\u{1B}[2J").hasPrefix(#"Usage: dirtidy\n\u{1B}[2J "#))
+        #expect(usage(programName: "dt\n\u{1B}[2J").hasPrefix(#"Usage: dt\n\u{1B}[2J "#))
     }
 }

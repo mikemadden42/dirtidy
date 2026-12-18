@@ -41,7 +41,7 @@ jobs:
       - name: Smoke test
         shell: bash
         run: |
-          bin="$(swift build -c release --show-bin-path)/dirtidy"
+          bin="$(swift build -c release --show-bin-path)/dt"
           "$bin"
           "$bin" --help
           status=0
@@ -58,7 +58,7 @@ jobs:
 
       - name: Check architectures
         run: |
-          bin="$(swift build -c release --arch arm64 --arch x86_64 --show-bin-path)/dirtidy"
+          bin="$(swift build -c release --arch arm64 --arch x86_64 --show-bin-path)/dt"
           lipo -info "$bin"
           lipo "$bin" -verify_arch arm64 x86_64
           "$bin"
