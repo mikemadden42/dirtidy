@@ -52,5 +52,5 @@
   `Tests/DirtidyCoreTests`. The Makefile and CMake build were removed.
 - [x] **Add CI.** GitHub Actions runs the tests and a smoke test on macOS and
   Linux, and builds and checks the universal binary on macOS.
-- [ ] **Check linting and formatting in CI.** Run SwiftLint and SwiftFormat
+- [x] **Check linting and formatting in CI.** Run SwiftLint and SwiftFormat
   in check-only mode using the existing configuration files.
