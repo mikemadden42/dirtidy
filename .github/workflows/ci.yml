@@ -6,6 +6,20 @@ on:
   pull_request:
 
 jobs:
+  lint:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install lint and formatting tools
+        run: brew install swiftlint swiftformat
+
+      - name: SwiftLint
+        run: swiftlint lint --strict --no-cache
+
+      - name: SwiftFormat
+        run: swiftformat Sources Tests Package.swift --lint --cache ignore
+
   test:
     strategy:
       fail-fast: false
