@@ -29,10 +29,18 @@ No Extension:
 
 md:
 - README.md
+- TODO.md
 
 swift:
 - dirtidy.swift
+
+txt:
+- CMakeLists.txt
 ```
+
+Names ending in a dot, such as `notes.`, are listed under `No Extension`, and
+so are hidden files such as `.gitignore` when you pass `-a`. A directory with no files to list prints `No files.`, or
+`No files (use -a to include hidden files).` when the only files are hidden.
 
 Errors go to stderr. A missing path, a path that isn't a directory, or an
 unreadable directory exits with status 1; an unknown option or extra argument
