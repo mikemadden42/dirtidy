@@ -14,7 +14,10 @@ final class Fixture {
             .appendingPathComponent("dirtidy-tests-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
         for directory in directories {
-            try FileManager.default.createDirectory(at: url.appendingPathComponent(directory), withIntermediateDirectories: true)
+            try FileManager.default.createDirectory(
+                at: url.appendingPathComponent(directory),
+                withIntermediateDirectories: true
+            )
         }
         for file in files {
             try Data().write(to: url.appendingPathComponent(file))
@@ -22,7 +25,10 @@ final class Fixture {
     }
 
     func symlink(_ name: String, to destination: String) throws {
-        try FileManager.default.createSymbolicLink(atPath: url.appendingPathComponent(name).path, withDestinationPath: destination)
+        try FileManager.default.createSymbolicLink(
+            atPath: url.appendingPathComponent(name).path,
+            withDestinationPath: destination
+        )
     }
 
     deinit {

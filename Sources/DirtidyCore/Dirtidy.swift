@@ -30,7 +30,11 @@ public func getFileURLs(atPath directoryPath: String, includeHiddenFiles: Bool =
     let options: FileManager.DirectoryEnumerationOptions = includeHiddenFiles ? [] : .skipsHiddenFiles
     let fileURLs: [URL]
     do {
-        fileURLs = try FileManager.default.contentsOfDirectory(at: directoryURL, includingPropertiesForKeys: nil, options: options)
+        fileURLs = try FileManager.default.contentsOfDirectory(
+            at: directoryURL,
+            includingPropertiesForKeys: nil,
+            options: options
+        )
     } catch {
         throw FileError.readFailed(error.localizedDescription)
     }
@@ -97,6 +101,11 @@ public func listing(atPath directoryPath: String, includeHiddenFiles: Bool = fal
     }
 
     // Hint at -a when the only files present are hidden ones
-    let hiddenFiles = includeHiddenFiles ? [] : (try? getFileURLs(atPath: directoryPath, includeHiddenFiles: true)) ?? []
-    return hiddenFiles.isEmpty ? "No files.\n" : "No files (use -a to include hidden files).\n"
+    guard !includeHiddenFiles,
+          let hiddenFiles = try? getFileURLs(atPath: directoryPath, includeHiddenFiles: true),
+          !hiddenFiles.isEmpty
+    else {
+        return "No files.\n"
+    }
+    return "No files (use -a to include hidden files).\n"
 }
