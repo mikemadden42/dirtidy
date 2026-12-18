@@ -20,6 +20,32 @@ struct ArgumentTests {
     func showsHelp(flag: String) throws {
         #expect(try parseArguments([flag]) == .help)
         #expect(try parseArguments(["-a", flag, "dir"]) == .help)
+        #expect(try parseArguments(["dir", flag, "--all"]) == .help)
+        #expect(try parseArguments([flag, "--", "-weird"]) == .help)
+        #expect(try parseArguments(["--", flag]) == .list(path: flag, includeHiddenFiles: false))
+    }
+
+    @Test(arguments: ["-h", "--help"])
+    func helpRejectsUnknownOptions(flag: String) {
+        #expect(throws: ArgumentError.unknownOption("--bogus")) {
+            try parseArguments([flag, "--bogus"])
+        }
+        #expect(throws: ArgumentError.unknownOption("--bogus")) {
+            try parseArguments(["--bogus", flag])
+        }
+    }
+
+    @Test(arguments: ["-h", "--help"])
+    func helpRejectsExtraPaths(flag: String) {
+        #expect(throws: ArgumentError.unexpectedArgument("two")) {
+            try parseArguments(["one", flag, "two"])
+        }
+        #expect(throws: ArgumentError.unexpectedArgument("two")) {
+            try parseArguments(["one", "two", flag])
+        }
+        #expect(throws: ArgumentError.unexpectedArgument("two")) {
+            try parseArguments([flag, "--", "one", "two"])
+        }
     }
 
     @Test func doubleDashEndsOptions() throws {

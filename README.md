@@ -48,6 +48,7 @@ Literal backslashes are displayed as `\\`.
 Errors go to stderr. A missing path, a path that isn't a directory, or an
 unreadable directory exits with status 1; an unknown option or extra argument
 exits with status 2. An unknown option also prints the usage message to stderr.
+All arguments are validated even when `-h` or `--help` is supplied.
 
 ## Building
 
