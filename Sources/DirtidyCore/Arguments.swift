@@ -1,0 +1,62 @@
+public enum Command: Equatable {
+    case help
+    case list(path: String, includeHiddenFiles: Bool)
+}
+
+public enum ArgumentError: Error, Equatable, CustomStringConvertible {
+    case unknownOption(String)
+    case unexpectedArgument(String)
+
+    public var description: String {
+        switch self {
+        case let .unknownOption(option):
+            "Unknown option: \(option)"
+        case let .unexpectedArgument(argument):
+            "Unexpected argument: \(argument)"
+        }
+    }
+}
+
+/// Parses the arguments after the program name, defaulting to the current
+/// directory. Everything after "--" is treated as a path.
+public func parseArguments(_ arguments: [String]) throws(ArgumentError) -> Command {
+    var directoryPath: String?
+    var includeHiddenFiles = false
+    var parsingOptions = true
+
+    for argument in arguments {
+        if parsingOptions {
+            switch argument {
+            case "--":
+                parsingOptions = false
+                continue
+            case "-a", "--all":
+                includeHiddenFiles = true
+                continue
+            case "-h", "--help":
+                return .help
+            case _ where argument.hasPrefix("-"):
+                throw ArgumentError.unknownOption(argument)
+            default:
+                break
+            }
+        }
+
+        guard directoryPath == nil else {
+            throw ArgumentError.unexpectedArgument(argument)
+        }
+        directoryPath = argument
+    }
+
+    return .list(path: directoryPath ?? ".", includeHiddenFiles: includeHiddenFiles)
+}
+
+public func usage(programName: String) -> String {
+    """
+    Usage: \(programName) [-a|--all] [-h|--help] [--] [path]
+      -a, --all   Include hidden files (those starting with '.')
+      -h, --help  Show this help message
+      --          Treat the next argument as a path, even if it starts with '-'
+      path        Directory to inspect (default: current directory)
+    """
+}

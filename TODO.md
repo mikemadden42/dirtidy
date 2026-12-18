@@ -32,8 +32,8 @@
 
 ## Testing and CI
 
-- [ ] **Make the code testable.** Move the logic into a Swift package with a
-  library target and an executable target so it can be unit-tested, or at least
-  add a shell script that runs the binary on a fixture directory and compares
-  the output.
-- [ ] **Add CI.** A GitHub Actions job running `make` on macOS and Linux.
+- [x] **Make the code testable.** The project is now a Swift package: the
+  logic lives in the `DirtidyCore` library, with Swift Testing tests in
+  `Tests/DirtidyCoreTests`. The Makefile and CMake build were removed.
+- [x] **Add CI.** GitHub Actions runs the tests and a smoke test on macOS and
+  Linux, and builds and checks the universal binary on macOS.

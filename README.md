@@ -25,17 +25,13 @@ Example:
 $ dirtidy
 No Extension:
 - LICENSE
-- Makefile
 
 md:
 - README.md
 - TODO.md
 
 swift:
-- dirtidy.swift
-
-txt:
-- CMakeLists.txt
+- Package.swift
 ```
 
 Names ending in a dot, such as `notes.`, are listed under `No Extension`, and
@@ -48,25 +44,17 @@ exits with status 2. An unknown option also prints the usage message to stderr.
 
 ## Building
 
-Requires a Swift toolchain (`swiftc`) on your `PATH`.
+Requires Swift 6.0 or newer. dirtidy runs on macOS 12 or newer and on Linux.
 
 ```
-make        # build ./dirtidy
-make clean  # remove the binary and any leftover build files
+swift build -c release   # build .build/release/dirtidy
+swift test               # run the tests
+swift run dirtidy -a     # build and run in one step
 ```
 
-On macOS, `make` builds a stripped, ad-hoc signed universal binary (x86_64 for
-macOS 10.15+, arm64 for macOS 11+). On Linux, it builds a stripped native
-binary.
+To install it, copy `.build/release/dirtidy` somewhere on your `PATH`.
 
-You can also build with CMake 3.15 or newer and Ninja:
-
-```
-cmake -S . -B build -GNinja
-cmake --build build  # build build/dirtidy
-```
-
-The build type defaults to `Release`, which strips the binary (and ad-hoc
-signs it on macOS). Pass `-DCMAKE_BUILD_TYPE=Debug` for an unstripped debug
-build. CMake can't build universal Swift binaries, so on macOS it builds for
-the host architecture only, with the same minimum macOS versions as `make`.
+On macOS you can build a universal binary for Apple silicon and Intel with
+`swift build -c release --arch arm64 --arch x86_64`. This needs Xcode; it
+fails with only the Command Line Tools installed. CI builds and checks the
+universal binary on every push.

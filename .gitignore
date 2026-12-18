@@ -1,8 +1,5 @@
-# Binary built by make
-/dirtidy
+# SwiftPM build output
+/.build/
 
-# Intermediates make leaves behind if a macOS build fails partway
-/dirtidy_*
-
-# CMake build directory
-/build/
+# Created when the package is opened in Xcode
+/.swiftpm/
