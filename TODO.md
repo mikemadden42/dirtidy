@@ -20,10 +20,10 @@
   can be passed without `./`.
 - [x] **Print usage to stderr on errors.** For an unknown option the usage text
   currently goes to stdout; keep stdout only for `--help`.
-- [ ] **Fix `.gitignore`.** It lists `dirtidy-arm64`/`dirtidy-x86_64`, but the
+- [x] **Fix `.gitignore`.** It lists `dirtidy-arm64`/`dirtidy-x86_64`, but the
   Makefile creates `dirtidy_x86_64`, `dirtidy_arm64` and `dirtidy_unstripped`.
   Trim the generic Swift template down to `dirtidy`, `dirtidy_*` and `build/`.
-- [ ] **Clean up intermediates.** Have `make clean` also remove the
+- [x] **Clean up intermediates.** Have `make clean` also remove the
   `dirtidy_*` intermediates left behind by a failed build.
 - [ ] **Say something for empty results.** An empty directory (or one with only
   subdirectories) prints nothing; consider printing "(no files)".

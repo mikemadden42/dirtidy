@@ -44,7 +44,7 @@ Requires a Swift toolchain (`swiftc`) on your `PATH`.
 
 ```
 make        # build ./dirtidy
-make clean  # remove the binary
+make clean  # remove the binary and any leftover build files
 ```
 
 On macOS, `make` builds a stripped, ad-hoc signed universal binary (x86_64 for
