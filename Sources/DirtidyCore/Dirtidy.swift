@@ -54,8 +54,8 @@ public func groupFilesByExtension(_ fileURLs: [URL]) -> [String: [URL]] {
     return fileGroups
 }
 
-// Finder-style order (case-insensitive, "file2" before "file10"), falling back
-// to a plain comparison so names that compare equal still sort deterministically
+/// Finder-style order (case-insensitive, "file2" before "file10"), falling back
+/// to a plain comparison so names that compare equal still sort deterministically
 public func precedes(_ lhs: String, _ rhs: String) -> Bool {
     switch lhs.localizedStandardCompare(rhs) {
     case .orderedAscending: true

@@ -24,7 +24,7 @@ case .help:
     print(usage(programName: programName))
 case let .list(path, includeHiddenFiles):
     do {
-        print(try listing(atPath: path, includeHiddenFiles: includeHiddenFiles), terminator: "")
+        try print(listing(atPath: path, includeHiddenFiles: includeHiddenFiles), terminator: "")
     } catch {
         printError("\(error)")
         exit(1)
