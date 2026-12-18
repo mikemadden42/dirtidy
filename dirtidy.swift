@@ -86,41 +86,59 @@ func printFilesByExtension(_ fileGroups: [String: [URL]]) {
     }
 }
 
-func printUsage() {
-    let programName = URL(fileURLWithPath: CommandLine.arguments[0]).lastPathComponent
-    print("""
-    Usage: \(programName) [-a|--all] [-h|--help] [path]
-      -a, --all   Include hidden files (those starting with '.')
-      -h, --help  Show this help message
-      path        Directory to inspect (default: current directory)
-    """)
-}
-
 func printError(_ message: String) {
     FileHandle.standardError.write(Data("\(message)\n".utf8))
+}
+
+// Usage goes to stdout for --help and to stderr alongside an error
+func printUsage(toStandardError: Bool = false) {
+    let programName = URL(fileURLWithPath: CommandLine.arguments[0]).lastPathComponent
+    let usage = """
+    Usage: \(programName) [-a|--all] [-h|--help] [--] [path]
+      -a, --all   Include hidden files (those starting with '.')
+      -h, --help  Show this help message
+      --          Treat the next argument as a path, even if it starts with '-'
+      path        Directory to inspect (default: current directory)
+    """
+    if toStandardError {
+        printError(usage)
+    } else {
+        print(usage)
+    }
 }
 
 // Parse the command-line arguments, defaulting to the current directory
 var directoryPath: String?
 var includeHiddenFiles = false
 
+var parsingOptions = true
+
 for argument in CommandLine.arguments.dropFirst() {
-    switch argument {
-    case "-a", "--all":
-        includeHiddenFiles = true
-    case "-h", "--help":
-        printUsage()
-        exit(0)
-    case _ where argument.hasPrefix("-"):
-        printError("Unknown option: \(argument)")
-        printUsage()
-        exit(2)
-    case _ where directoryPath != nil:
+    if parsingOptions {
+        switch argument {
+        case "--":
+            parsingOptions = false
+            continue
+        case "-a", "--all":
+            includeHiddenFiles = true
+            continue
+        case "-h", "--help":
+            printUsage()
+            exit(0)
+        case _ where argument.hasPrefix("-"):
+            printError("Unknown option: \(argument)")
+            printUsage(toStandardError: true)
+            exit(2)
+        default:
+            break
+        }
+    }
+
+    guard directoryPath == nil else {
         printError("Unexpected argument: \(argument)")
         exit(2)
-    default:
-        directoryPath = argument
     }
+    directoryPath = argument
 }
 
 do {
