@@ -30,7 +30,7 @@ final class Fixture {
     }
 }
 
-@Suite struct ListingTests {
+struct ListingTests {
     @Test func groupsByExtensionWithNoExtensionFirst() throws {
         let fixture = try Fixture(files: ["README.md", "LICENSE", "main.swift", "Makefile", "notes.md"])
         #expect(try listing(atPath: fixture.path) == """

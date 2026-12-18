@@ -1,7 +1,7 @@
 import DirtidyCore
 import Testing
 
-@Suite struct ArgumentTests {
+struct ArgumentTests {
     @Test func defaultsToCurrentDirectory() throws {
         #expect(try parseArguments([]) == .list(path: ".", includeHiddenFiles: false))
     }
