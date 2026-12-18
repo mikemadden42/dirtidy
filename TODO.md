@@ -9,6 +9,15 @@
   break ties with a plain comparison:
   `let r = lhs.key.localizedCaseInsensitiveCompare(rhs.key); return r == .orderedSame ? lhs.key < rhs.key : r == .orderedAscending`,
   or lowercase extensions when grouping so they merge into one group.
+- [ ] **Escape terminal control characters in output.** Filenames, extension
+  headings, and error messages can contain control characters such as newlines
+  and ANSI escape sequences. Escape them before displaying them.
+- [ ] **Handle extensions containing whitespace.** `URL.pathExtension` can
+  classify names such as `a.txt ` and `x. txt` under "No Extension". Handle
+  valid filename suffixes containing spaces, with regression tests.
+- [ ] **Handle Unicode case-equivalent extensions.** Lowercasing extensions
+  leaves Greek `σ` and `ς` in different groups. Use Unicode case folding for
+  case-insensitive grouping and test non-ASCII extensions.
 
 ## Inconsistencies
 
@@ -29,6 +38,12 @@
   subdirectories) prints nothing; consider printing "(no files)".
 - [x] **Document edge cases in the README.** Hidden files like `.gitignore` and
   names ending in `.` (e.g. `foo.`) are listed under "No Extension".
+- [ ] **Make help and argument validation consistent.** `--help --bogus`
+  exits successfully because help returns immediately. Validate all arguments
+  before returning help, or document help's precedence.
+- [ ] **Document filesystem-hidden files.** On macOS, files marked hidden
+  through filesystem attributes are also excluded unless `-a` is supplied.
+  Update the README and usage text to describe this behavior.
 
 ## Testing and CI
 
@@ -37,3 +52,5 @@
   `Tests/DirtidyCoreTests`. The Makefile and CMake build were removed.
 - [x] **Add CI.** GitHub Actions runs the tests and a smoke test on macOS and
   Linux, and builds and checks the universal binary on macOS.
+- [ ] **Check linting and formatting in CI.** Run SwiftLint and SwiftFormat
+  in check-only mode using the existing configuration files.
