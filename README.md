@@ -14,7 +14,7 @@ to directories are skipped.
 
 ```
 Usage: dirtidy [-a|--all] [-h|--help] [--] [path]
-  -a, --all   Include hidden files (those starting with '.')
+  -a, --all   Include dotfiles and files marked hidden on macOS
   -h, --help  Show this help message
   --          Treat the next argument as a path, even if it starts with '-'
   path        Directory to inspect (default: current directory)
@@ -38,7 +38,9 @@ swift:
 Extensions are taken from the final dot in the filename, ignoring leading dots
 and preserving whitespace in the suffix.
 Names ending in a dot, such as `notes.`, are listed under `No Extension`, and
-so are hidden files such as `.gitignore` when you pass `-a`. A directory with no files to list prints `No files.`, or
+so are hidden files such as `.gitignore` when you pass `-a`. Hidden files include
+names starting with a dot and, on macOS, files marked hidden through filesystem
+attributes. A directory with no files to list prints `No files.`, or
 `No files (use -a to include hidden files).` when the only files are hidden.
 
 Control characters in names and errors are displayed as escape sequences, such

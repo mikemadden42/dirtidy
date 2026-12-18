@@ -41,7 +41,7 @@
 - [x] **Make help and argument validation consistent.** `--help --bogus`
   exits successfully because help returns immediately. Validate all arguments
   before returning help, or document help's precedence.
-- [ ] **Document filesystem-hidden files.** On macOS, files marked hidden
+- [x] **Document filesystem-hidden files.** On macOS, files marked hidden
   through filesystem attributes are also excluded unless `-a` is supplied.
   Update the README and usage text to describe this behavior.
 
