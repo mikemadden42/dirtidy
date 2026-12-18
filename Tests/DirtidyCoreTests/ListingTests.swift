@@ -231,6 +231,19 @@ struct ListingTests {
         #expect(try listing(atPath: fixture.path, includeHiddenFiles: true) == "No Extension:\n- .env\n\n")
     }
 
+    #if os(macOS)
+        @Test func filesystemHiddenFilesAreSkippedUnlessIncluded() throws {
+            let fixture = try Fixture(files: ["hidden.txt"])
+            var hiddenFile = fixture.url.appendingPathComponent("hidden.txt")
+            var resourceValues = URLResourceValues()
+            resourceValues.isHidden = true
+            try hiddenFile.setResourceValues(resourceValues)
+
+            #expect(try listing(atPath: fixture.path) == "No files (use -a to include hidden files).\n")
+            #expect(try listing(atPath: fixture.path, includeHiddenFiles: true) == "txt:\n- hidden.txt\n\n")
+        }
+    #endif
+
     @Test func missingPathThrows() throws {
         let fixture = try Fixture()
         let missing = fixture.url.appendingPathComponent("missing").path

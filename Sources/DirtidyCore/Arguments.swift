@@ -60,7 +60,7 @@ public func parseArguments(_ arguments: [String]) throws(ArgumentError) -> Comma
 public func usage(programName: String) -> String {
     """
     Usage: \(escapeTerminalText(programName)) [-a|--all] [-h|--help] [--] [path]
-      -a, --all   Include hidden files (those starting with '.')
+      -a, --all   Include dotfiles and files marked hidden on macOS
       -h, --help  Show this help message
       --          Treat the next argument as a path, even if it starts with '-'
       path        Directory to inspect (default: current directory)
