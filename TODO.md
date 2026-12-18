@@ -2,7 +2,7 @@
 
 ## Bugs
 
-- [ ] **Group order changes between runs when extensions differ only in case**
+- [x] **Group order changes between runs when extensions differ only in case**
   (`dirtidy.swift`, `printFilesByExtension`). `jpg` and `JPG` are separate
   groups, but the case-insensitive sort treats them as equal, so their order
   follows dictionary iteration order, which is randomized per process. Either
@@ -12,7 +12,7 @@
 
 ## Inconsistencies
 
-- [ ] **Groups and files are sorted by different rules.** Groups ignore case;
+- [x] **Groups and files are sorted by different rules.** Groups ignore case;
   files within a group sort by raw characters, so `Zeta.txt` comes before
   `alpha.txt`. Use one comparison for both, ideally `localizedStandardCompare`
   (also sorts `file2` before `file10`).

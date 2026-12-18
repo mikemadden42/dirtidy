@@ -45,16 +45,27 @@ func getFileURLs(atPath directoryPath: String, includeHiddenFiles: Bool = false)
 func groupFilesByExtension(_ fileURLs: [URL]) -> [String: [URL]] {
     var fileGroups: [String: [URL]] = [:]
 
+    // Group case-insensitively so "photo.JPG" and "photo.jpg" land together
     for fileURL in fileURLs {
-        let fileExtension = fileURL.pathExtension
+        let fileExtension = fileURL.pathExtension.lowercased()
         fileGroups[fileExtension, default: []].append(fileURL)
     }
 
     return fileGroups
 }
 
+// Finder-style order (case-insensitive, "file2" before "file10"), falling back
+// to a plain comparison so names that compare equal still sort deterministically
+func precedes(_ lhs: String, _ rhs: String) -> Bool {
+    switch lhs.localizedStandardCompare(rhs) {
+    case .orderedAscending: true
+    case .orderedDescending: false
+    case .orderedSame: lhs < rhs
+    }
+}
+
 func sortFilesInGroups(_ fileGroups: [String: [URL]]) -> [String: [URL]] {
-    fileGroups.mapValues { $0.sorted { $0.lastPathComponent < $1.lastPathComponent } }
+    fileGroups.mapValues { $0.sorted { precedes($0.lastPathComponent, $1.lastPathComponent) } }
 }
 
 func printFilesByExtension(_ fileGroups: [String: [URL]]) {
@@ -63,7 +74,7 @@ func printFilesByExtension(_ fileGroups: [String: [URL]]) {
         if lhs.key.isEmpty != rhs.key.isEmpty {
             return lhs.key.isEmpty
         }
-        return lhs.key.localizedCaseInsensitiveCompare(rhs.key) == .orderedAscending
+        return precedes(lhs.key, rhs.key)
     }
 
     for (fileExtension, files) in sortedGroups {
