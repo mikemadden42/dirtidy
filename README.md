@@ -34,6 +34,8 @@ swift:
 - Package.swift
 ```
 
+Extensions are taken from the final dot in the filename, ignoring leading dots
+and preserving whitespace in the suffix.
 Names ending in a dot, such as `notes.`, are listed under `No Extension`, and
 so are hidden files such as `.gitignore` when you pass `-a`. A directory with no files to list prints `No files.`, or
 `No files (use -a to include hidden files).` when the only files are hidden.

@@ -51,7 +51,14 @@ public func groupFilesByExtension(_ fileURLs: [URL]) -> [String: [URL]] {
 
     // Group case-insensitively so "photo.JPG" and "photo.jpg" land together
     for fileURL in fileURLs {
-        let fileExtension = fileURL.pathExtension.lowercased()
+        // Ignore leading dots and preserve every character after the final dot,
+        // including whitespace that URL.pathExtension can discard.
+        let name = fileURL.lastPathComponent.unicodeScalars.drop(while: { $0 == "." })
+        let fileExtension = if let separator = name.lastIndex(of: ".") {
+            String(name[name.index(after: separator)...]).lowercased()
+        } else {
+            ""
+        }
         fileGroups[fileExtension, default: []].append(fileURL)
     }
 
