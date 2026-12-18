@@ -2,9 +2,12 @@
 
 Show files by extension in Swift.
 
-`dirtidy` lists the files in a directory grouped by extension. Files without
-an extension come first, then extensions alphabetically. Subdirectories and
-symlinks to directories are skipped.
+`dirtidy` lists the files in a directory grouped by extension. Extensions are
+matched case-insensitively, so `photo.JPG` and `photo.jpg` share a `jpg`
+group. Files without an extension come first, then extensions alphabetically.
+Within a group, files are sorted the way Finder sorts them: ignoring case, with
+numbers in numeric order (`file2` before `file10`). Subdirectories and symlinks
+to directories are skipped.
 
 ## Usage
 
