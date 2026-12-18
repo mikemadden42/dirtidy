@@ -9,7 +9,7 @@
   break ties with a plain comparison:
   `let r = lhs.key.localizedCaseInsensitiveCompare(rhs.key); return r == .orderedSame ? lhs.key < rhs.key : r == .orderedAscending`,
   or lowercase extensions when grouping so they merge into one group.
-- [ ] **Escape terminal control characters in output.** Filenames, extension
+- [x] **Escape terminal control characters in output.** Filenames, extension
   headings, and error messages can contain control characters such as newlines
   and ANSI escape sequences. Escape them before displaying them.
 - [ ] **Handle extensions containing whitespace.** `URL.pathExtension` can

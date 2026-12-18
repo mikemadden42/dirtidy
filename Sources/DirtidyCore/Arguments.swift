@@ -10,9 +10,9 @@ public enum ArgumentError: Error, Equatable, CustomStringConvertible {
     public var description: String {
         switch self {
         case let .unknownOption(option):
-            "Unknown option: \(option)"
+            "Unknown option: \(escapeTerminalText(option))"
         case let .unexpectedArgument(argument):
-            "Unexpected argument: \(argument)"
+            "Unexpected argument: \(escapeTerminalText(argument))"
         }
     }
 }
@@ -53,7 +53,7 @@ public func parseArguments(_ arguments: [String]) throws(ArgumentError) -> Comma
 
 public func usage(programName: String) -> String {
     """
-    Usage: \(programName) [-a|--all] [-h|--help] [--] [path]
+    Usage: \(escapeTerminalText(programName)) [-a|--all] [-h|--help] [--] [path]
       -a, --all   Include hidden files (those starting with '.')
       -h, --help  Show this help message
       --          Treat the next argument as a path, even if it starts with '-'

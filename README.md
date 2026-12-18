@@ -38,6 +38,10 @@ Names ending in a dot, such as `notes.`, are listed under `No Extension`, and
 so are hidden files such as `.gitignore` when you pass `-a`. A directory with no files to list prints `No files.`, or
 `No files (use -a to include hidden files).` when the only files are hidden.
 
+Control characters in names and errors are displayed as escape sequences, such
+as `\n` for newlines, `\t` for tabs and `\u{1B}` for an escape character.
+Literal backslashes are displayed as `\\`.
+
 Errors go to stderr. A missing path, a path that isn't a directory, or an
 unreadable directory exits with status 1; an unknown option or extra argument
 exits with status 2. An unknown option also prints the usage message to stderr.

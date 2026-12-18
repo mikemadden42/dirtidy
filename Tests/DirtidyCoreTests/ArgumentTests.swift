@@ -50,4 +50,13 @@ struct ArgumentTests {
     @Test func usageNamesTheProgram() {
         #expect(usage(programName: "dirtidy").hasPrefix("Usage: dirtidy [-a|--all] [-h|--help] [--] [path]"))
     }
+
+    @Test func argumentErrorsEscapeTerminalControlCharacters() {
+        #expect(ArgumentError.unknownOption("--bad\n\u{1B}[2J").description == #"Unknown option: --bad\n\u{1B}[2J"#)
+        #expect(ArgumentError.unexpectedArgument("extra\t").description == #"Unexpected argument: extra\t"#)
+    }
+
+    @Test func usageEscapesTerminalControlCharactersInProgramName() {
+        #expect(usage(programName: "dirtidy\n\u{1B}[2J").hasPrefix(#"Usage: dirtidy\n\u{1B}[2J "#))
+    }
 }
