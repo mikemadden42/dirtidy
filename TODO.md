@@ -16,9 +16,9 @@
   files within a group sort by raw characters, so `Zeta.txt` comes before
   `alpha.txt`. Use one comparison for both, ideally `localizedStandardCompare`
   (also sorts `file2` before `file10`).
-- [ ] **Support `--`** to end option parsing, so a directory starting with `-`
+- [x] **Support `--`** to end option parsing, so a directory starting with `-`
   can be passed without `./`.
-- [ ] **Print usage to stderr on errors.** For an unknown option the usage text
+- [x] **Print usage to stderr on errors.** For an unknown option the usage text
   currently goes to stdout; keep stdout only for `--help`.
 - [ ] **Fix `.gitignore`.** It lists `dirtidy-arm64`/`dirtidy-x86_64`, but the
   Makefile creates `dirtidy_x86_64`, `dirtidy_arm64` and `dirtidy_unstripped`.

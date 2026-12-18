@@ -12,9 +12,10 @@ to directories are skipped.
 ## Usage
 
 ```
-Usage: dirtidy [-a|--all] [-h|--help] [path]
+Usage: dirtidy [-a|--all] [-h|--help] [--] [path]
   -a, --all   Include hidden files (those starting with '.')
   -h, --help  Show this help message
+  --          Treat the next argument as a path, even if it starts with '-'
   path        Directory to inspect (default: current directory)
 ```
 
@@ -35,7 +36,7 @@ swift:
 
 Errors go to stderr. A missing path, a path that isn't a directory, or an
 unreadable directory exits with status 1; an unknown option or extra argument
-exits with status 2.
+exits with status 2. An unknown option also prints the usage message to stderr.
 
 ## Building
 
